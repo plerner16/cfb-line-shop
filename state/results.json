@@ -258,5 +258,17 @@
 "401866470":{"start":"2026-11-25T00:00Z","away":"Kent State Golden Flashes","home":"Eastern Michigan Eagles","awayScore":12,"homeScore":17,"neutral":false},
 "401866471":{"start":"2026-11-25T00:00Z","away":"Miami (OH) RedHawks","home":"Western Michigan Broncos","awayScore":28,"homeScore":24,"neutral":false},
 "401856879":{"start":"2026-11-27T01:00Z","away":"TCU Horned Frogs","home":"Texas Tech Red Raiders","awayScore":27,"homeScore":48,"neutral":false},
-"401866472":{"start":"2026-11-27T17:00Z","away":"Buffalo Bulls","home":"Akron Zips","awayScore":17,"homeScore":9,"neutral":false}
+"401856762":{"start":"2026-11-27T17:00Z","away":"Mississippi State Bulldogs","home":"Ole Miss Rebels","awayScore":17,"homeScore":41,"neutral":false},
+"401862840":{"start":"2026-11-27T17:00Z","away":"Tulsa Golden Hurricane","home":"UTSA Roadrunners","awayScore":22,"homeScore":28,"neutral":false},
+"401866472":{"start":"2026-11-27T17:00Z","away":"Buffalo Bulls","home":"Akron Zips","awayScore":17,"homeScore":9,"neutral":false},
+"401866473":{"start":"2026-11-27T17:00Z","away":"Toledo Rockets","home":"Ohio Bobcats","awayScore":34,"homeScore":31,"neutral":false},
+"401858536":{"start":"2026-11-27T17:08Z","away":"Nebraska Cornhuskers","home":"Iowa Hawkeyes","awayScore":7,"homeScore":31,"neutral":false},
+"401869930":{"start":"2026-11-27T20:00Z","away":"App State Mountaineers","home":"South Alabama Jaguars","awayScore":13,"homeScore":20,"neutral":false},
+"401856759":{"start":"2026-11-27T20:30Z","away":"Florida Gators","home":"Florida State Seminoles","awayScore":26,"homeScore":10,"neutral":false},
+"401862838":{"start":"2026-11-27T20:30Z","away":"Temple Owls","home":"Memphis Tigers","awayScore":35,"homeScore":31,"neutral":false},
+"401864549":{"start":"2026-11-27T20:30Z","away":"North Dakota State Bison","home":"San José State Spartans","awayScore":38,"homeScore":31,"neutral":false},
+"401864546":{"start":"2026-11-27T21:30Z","away":"Air Force Falcons","home":"New Mexico Lobos","awayScore":19,"homeScore":42,"neutral":false},
+"401856756":{"start":"2026-11-28T00:30Z","away":"Texas Longhorns","home":"Texas A&M Aggies","awayScore":16,"homeScore":6,"neutral":false},
+"401858544":{"start":"2026-11-28T00:30Z","away":"Minnesota Golden Gophers","home":"Wisconsin Badgers","awayScore":5,"homeScore":28,"neutral":false},
+"401856880":{"start":"2026-11-28T02:00Z","away":"West Virginia Mountaineers","home":"Utah Utes","awayScore":28,"homeScore":52,"neutral":false}
 }}
