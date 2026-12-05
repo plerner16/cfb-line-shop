@@ -1,9 +1,7 @@
 {"startedAt":"2026-11-19T21:00:18.343Z",
-"sent":{"move:948338a4774b4264af4f2c4b4d603099:total":50.5,
-"move:7343d0c535f8836e761813fdfa88c9f1:total":57,
+"sent":{"move:7343d0c535f8836e761813fdfa88c9f1:total":57,
 "move:12e7bc89aa0d4e8b7670d859e27b4aa2:spread":4.5,
 "move:12e7bc89aa0d4e8b7670d859e27b4aa2:total":57.5,
-"move:30ee5ae0bc59c273c7af14e8d87d3e05:spread":9.5,
 "move:10779f897a0eba5e7c3d5805ba179cdf:spread":8,
-"move:a91ec7ebf1a48ebc073c185bcc4feff5:total":56,
-"move:30ee5ae0bc59c273c7af14e8d87d3e05:total":38}}
+"move:95fd102b4a525d900e4ef4991a705bba:total":40,
+"stale:95fd102b4a525d900e4ef4991a705bba:total:draftkings:away":1.5}}
