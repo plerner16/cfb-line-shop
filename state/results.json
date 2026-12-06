@@ -328,5 +328,10 @@
 "401869546":{"start":"2026-12-05T00:00Z","away":"Louisiana Tech Bulldogs","home":"Georgia Southern Eagles","awayScore":17,"homeScore":41,"neutral":false},
 "401869533":{"start":"2026-12-05T01:00Z","away":"Texas Tech Red Raiders","home":"Utah Utes","awayScore":33,"homeScore":34,"neutral":true},
 "401869542":{"start":"2026-12-05T01:00Z","away":"San Diego State Aztecs","home":"Boise State Broncos","awayScore":17,"homeScore":28,"neutral":false},
-"401874049":{"start":"2026-12-05T02:00Z","away":"North Dakota State Bison","home":"New Mexico Lobos","awayScore":27,"homeScore":30,"neutral":false}
+"401874049":{"start":"2026-12-05T02:00Z","away":"North Dakota State Bison","home":"New Mexico Lobos","awayScore":27,"homeScore":30,"neutral":false},
+"401858318":{"start":"2026-12-05T17:00Z","away":"Wake Forest Demon Deacons","home":"Miami Hurricanes","awayScore":34,"homeScore":31,"neutral":true},
+"401869536":{"start":"2026-12-05T17:00Z","away":"Toledo Rockets","home":"Buffalo Bulls","awayScore":17,"homeScore":16,"neutral":true},
+"401869545":{"start":"2026-12-05T21:00Z","away":"Texas Longhorns","home":"Georgia Bulldogs","awayScore":17,"homeScore":34,"neutral":true},
+"401869532":{"start":"2026-12-06T01:00Z","away":"North Texas Mean Green","home":"UTSA Roadrunners","awayScore":38,"homeScore":39,"neutral":false},
+"401869534":{"start":"2026-12-06T01:00Z","away":"UCLA Bruins","home":"Indiana Hoosiers","awayScore":21,"homeScore":31,"neutral":true}
 }}
