@@ -1,6 +1,6 @@
 {"startedAt":"2026-11-19T18:00:17.907Z",
 "sent":{"f88bd531ffad85e814601239984360c9:total:draftkings":61.5,
-"ea19c798fc1f9c5f8c38a3a60be9448f:spread:fanduel":-2.5,
+"ea19c798fc1f9c5f8c38a3a60be9448f:spread:fanduel":2.5,
 "10779f897a0eba5e7c3d5805ba179cdf:spread:fanduel":9.5,
 "10779f897a0eba5e7c3d5805ba179cdf:spread:draftkings":9.5,
 "948338a4774b4264af4f2c4b4d603099:total:draftkings":52.5,
@@ -32,7 +32,7 @@
 "bf2ce709283431569460ec0071bc947b:spread:fanduel":7.5,
 "ed40f38985b21820efafde652ce12530:spread:fanduel":3.5,
 "ed40f38985b21820efafde652ce12530:total:fanduel":42.5,
-"ea19c798fc1f9c5f8c38a3a60be9448f:spread:draftkings":-2.5,
+"ea19c798fc1f9c5f8c38a3a60be9448f:spread:draftkings":2.5,
 "2b9c57781640f89a366cb84deb8ca152:total:fanduel":52.5,
 "f035cad2bdb8b19bf0938d18f4915676:spread:fanduel":-2.5,
 "59f9bd5bf7d7825ad41dc7ac9d7a331d:total:fanduel":51.5,
@@ -57,4 +57,6 @@
 "ed40f38985b21820efafde652ce12530:total:draftkings":41.5,
 "ed40f38985b21820efafde652ce12530:spread:draftkings":3.5,
 "f035cad2bdb8b19bf0938d18f4915676:spread:draftkings":-2.5,
-"d5cae4cd064ed28305646a7d10837992:spread:draftkings":14}}
+"d5cae4cd064ed28305646a7d10837992:spread:draftkings":14,
+"500a7e732e1d2743b1e412c987f7a7be:spread:fanduel":-1.5,
+"500a7e732e1d2743b1e412c987f7a7be:spread:draftkings":-1.5}}
