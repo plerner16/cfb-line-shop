@@ -337,5 +337,8 @@
 "401862844":{"start":"2026-12-12T20:00Z","away":"Navy Midshipmen","home":"Army Black Knights","awayScore":24,"homeScore":27,"neutral":true},
 "401874403":{"start":"2026-12-15T22:30Z","away":"Kennesaw State Owls","home":"Tulsa Golden Hurricane","awayScore":23,"homeScore":29,"neutral":true},
 "401874404":{"start":"2026-12-16T02:00Z","away":"Buffalo Bulls","home":"North Texas Mean Green","awayScore":35,"homeScore":44,"neutral":true},
-"401932016":{"start":"2026-12-17T00:30Z","away":"South Alabama Jaguars","home":"Fresno State Bulldogs","awayScore":7,"homeScore":38,"neutral":true}
+"401932016":{"start":"2026-12-17T00:30Z","away":"South Alabama Jaguars","home":"Fresno State Bulldogs","awayScore":7,"homeScore":38,"neutral":true},
+"401874405":{"start":"2026-12-18T16:00Z","away":"UConn Huskies","home":"Florida Atlantic Owls","awayScore":42,"homeScore":17,"neutral":false},
+"401874406":{"start":"2026-12-18T19:30Z","away":"Cincinnati Bearcats","home":"Alabama Crimson Tide","awayScore":27,"homeScore":37,"neutral":true},
+"401874295":{"start":"2026-12-19T01:00Z","away":"Indiana Hoosiers","home":"BYU Cougars","awayScore":21,"homeScore":31,"neutral":false}
 }}
