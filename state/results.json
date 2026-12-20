@@ -340,5 +340,8 @@
 "401932016":{"start":"2026-12-17T00:30Z","away":"South Alabama Jaguars","home":"Fresno State Bulldogs","awayScore":7,"homeScore":38,"neutral":true},
 "401874405":{"start":"2026-12-18T16:00Z","away":"UConn Huskies","home":"Florida Atlantic Owls","awayScore":42,"homeScore":17,"neutral":false},
 "401874406":{"start":"2026-12-18T19:30Z","away":"Cincinnati Bearcats","home":"Alabama Crimson Tide","awayScore":27,"homeScore":37,"neutral":true},
-"401874295":{"start":"2026-12-19T01:00Z","away":"Indiana Hoosiers","home":"BYU Cougars","awayScore":21,"homeScore":31,"neutral":false}
+"401874295":{"start":"2026-12-19T01:00Z","away":"Indiana Hoosiers","home":"BYU Cougars","awayScore":21,"homeScore":31,"neutral":false},
+"401874296":{"start":"2026-12-19T17:00Z","away":"Iowa Hawkeyes","home":"Tennessee Volunteers","awayScore":25,"homeScore":24,"neutral":false},
+"401874297":{"start":"2026-12-19T20:30Z","away":"Boise State Broncos","home":"Texas Longhorns","awayScore":18,"homeScore":44,"neutral":false},
+"401874298":{"start":"2026-12-20T00:30Z","away":"Texas Tech Red Raiders","home":"Miami Hurricanes","awayScore":33,"homeScore":35,"neutral":false}
 }}
