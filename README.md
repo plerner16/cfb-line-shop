@@ -53,6 +53,10 @@ Press **Refresh** on the site to refresh right now (3 credits), or go to **Actio
 
 GitHub's own scheduler skips many runs when it's busy (it rarely ran this job in the morning), so a free timer at cron-job.org starts it at :05 every hour with `{"ref":"main","inputs":{"force":false}}`, which behaves like a scheduled run. GitHub's schedule stays on as a backup; extra runs do nothing extra.
 
+## Logging a bet by hand
+
+On the Ledger tab, **Log a bet by hand** starts with a **Game** box: type a team and pick the game from the list (games with lines that haven't started, or started in the last 12 hours). The matchup, week and kickoff fill in, and the game's current lines at the chosen book appear as buttons; tap one to fill in the pick and odds, then change them if you got a different number. A bet logged this way carries the game's id (and the line tapped), so the morning grader, its closing line and Live now find it exactly. Typing the matchup yourself ("Iowa @ Vanderbilt") also fills in the kickoff when it matches a game with lines.
+
 ## Live now
 
 While games are on, the top of the Lines tab shows each one in progress: the score, quarter and clock, down and distance, who's covering the closing spread and by how much, the points so far against the closing total with the scoring pace, and on connected devices how each of your bets on it stands right now ("covering by 1½", "needs 3½ more"). Games that finished today are listed underneath, and the board's In progress tag shows the score too.

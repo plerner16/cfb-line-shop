@@ -342,10 +342,154 @@
       '<option value="__other"' + (!known && current ? " selected" : "") + ">Other…</option>";
   }
 
+  // ---------- finding the game ----------
+  // Logging by hand: type a team, pick the game, and the matchup, week and kickoff fill in, with the
+  // game's current lines at your book one tap away. The game comes from the site's line history.
+  var gpFmt = new Intl.DateTimeFormat(undefined, { weekday: "short", month: "numeric", day: "numeric", hour: "numeric", minute: "2-digit" });
+  function tnorm(s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim(); }
+  function tschool(full) { var w = tnorm(full).split(" "); return w.length > 1 ? w.slice(0, -1).join(" ") : w[0]; }
+  // A typed team ("Iowa", "Iowa St", "Penn State") against a full name ("Iowa State Cyclones").
+  function teamIs(text, full) {
+    var t = tnorm(String(text || "").replace(/\bst\.?\s*$/i, "state"));
+    return !!t && (t === tnorm(full) || t === tschool(full) || t === tnorm(LS.shortTeam(full)));
+  }
+  function historyGames() {
+    var h = A.history(), out = [];
+    if (!h || !h.games) return out;
+    Object.keys(h.games).forEach(function (id) { var g = h.games[id]; out.push({ id: id, g: g, t: Date.parse(g.start) }); });
+    return out;
+  }
+  // Games still to come, or that kicked off in the last 12 hours, whose team names start with what's typed.
+  function searchGames(q) {
+    q = tnorm(q);
+    if (q.length < 2) return [];
+    var now = Date.now();
+    return historyGames().filter(function (x) {
+      if (!(x.t > now - 12 * 3600e3)) return false;
+      return [x.g.away, x.g.home].some(function (n) {
+        return tnorm(n).indexOf(q) === 0 || tnorm(LS.shortTeam(n)).indexOf(q) === 0 || (" " + tnorm(n)).indexOf(" " + q) >= 0;
+      });
+    }).sort(function (a, b) { return a.t - b.t; }).slice(0, 8);
+  }
+  // A typed matchup ("Iowa @ Vanderbilt", "Iowa vs Vanderbilt") to its game: the one closest to now.
+  function matchTyped(teams) {
+    var parts = String(teams || "").split(/\s+(?:@|at|vs\.?|v\.?)\s+/i);
+    if (parts.length !== 2) return null;
+    var now = Date.now();
+    var hits = historyGames().filter(function (x) {
+      return (teamIs(parts[0], x.g.away) && teamIs(parts[1], x.g.home)) || (teamIs(parts[0], x.g.home) && teamIs(parts[1], x.g.away));
+    }).sort(function (a, b) { return Math.abs(a.t - now) - Math.abs(b.t - now); });
+    return hits[0] || null;
+  }
+  function plainOdds(p) { return p > 0 ? "+" + p : String(p); }
+
+  function pickerHtml() {
+    return '<div class="gp">' +
+      '<label class="gp-search"><span class="mini">Game</span><input class="input" name="gameSearch" placeholder="Type a team to find the game" autocomplete="off" spellcheck="false" autocapitalize="off" aria-autocomplete="list" aria-controls="gp-list"></label>' +
+      '<ul class="gp-list" id="gp-list" role="listbox" hidden></ul>' +
+      '<div class="gp-chosen" hidden></div>' +
+      '<div class="gp-bets" hidden></div>' +
+      '<input type="hidden" name="eventId"><input type="hidden" name="market"><input type="hidden" name="side">' +
+      "</div>";
+  }
+  function renderGameList(form) {
+    var list = form.querySelector(".gp-list"), q = form.elements.gameSearch.value;
+    var hits = searchGames(q);
+    list._hits = hits;
+    list._at = hits.length ? 0 : -1;
+    if (!hits.length) {
+      list.innerHTML = tnorm(q).length >= 2 ? '<li class="gp-none" role="option" aria-disabled="true">' + (A.history() ? "No game with lines found. Fill in the matchup below instead." : "Games are still loading…") + "</li>" : "";
+      list.hidden = tnorm(q).length < 2;
+      return;
+    }
+    list.innerHTML = hits.map(function (x, i) {
+      return '<li role="option" data-i="' + i + '" aria-selected="' + (i === 0) + '"><span>' + esc(LS.shortTeam(x.g.away) + " @ " + LS.shortTeam(x.g.home)) +
+        '</span><span class="when">' + esc(gpFmt.format(new Date(x.t))) + "</span></li>";
+    }).join("");
+    list.hidden = false;
+  }
+  function chooseGame(form, x) {
+    var el = form.elements;
+    el.eventId.value = x.id;
+    el.market.value = ""; el.side.value = "";
+    el.teams.value = LS.shortTeam(x.g.away) + " @ " + LS.shortTeam(x.g.home);
+    el.startTime.value = LS.localStamp(new Date(x.t));
+    el.week.value = LS.cfbWeek(new Date(x.t));
+    form.querySelector(".gp-list").hidden = true;
+    form.querySelector(".gp-search").hidden = true;
+    var chosen = form.querySelector(".gp-chosen");
+    chosen.innerHTML = "<span><b>" + esc(el.teams.value) + "</b> · " + esc(gpFmt.format(new Date(x.t))) + '</span><button type="button" class="linkish" data-gp="clear">Change game</button>';
+    chosen.hidden = false;
+    kickHint(form, "");
+    renderQuick(form);
+  }
+  function clearGame(form) {
+    var el = form.elements;
+    el.eventId.value = ""; el.market.value = ""; el.side.value = ""; el.gameSearch.value = "";
+    form.querySelector(".gp-chosen").hidden = true;
+    form.querySelector(".gp-bets").hidden = true;
+    form.querySelector(".gp-search").hidden = false;
+    el.gameSearch.focus();
+  }
+  // The game's lines right now at the chosen book (or the other book where it has none).
+  function quickLine(g, bookName, m, side) {
+    var key = bookKeyFor(bookName), o = key && H.latest(g, key, m, side);
+    if (!o) Object.keys(g.lines || {}).some(function (k) { o = H.latest(g, k, m, side); return !!o; });
+    return o;
+  }
+  function renderQuick(form) {
+    var el = form.elements, box = form.querySelector(".gp-bets");
+    var h = A.history(), g = h && h.games && h.games[el.eventId.value];
+    if (!g || !H) { box.hidden = true; return; }
+    var book = el.book.value === "__other" ? "" : el.book.value;
+    var rows = [["spread", "Spread"], ["total", "Total"], ["ml", "Moneyline"]].map(function (m) {
+      var btns = ["away", "home"].map(function (side) {
+        var o = quickLine(g, book, m[0], side);
+        if (!o) return "";
+        var on = el.market.value === m[0] && el.side.value === side;
+        return '<button type="button" class="btn small" data-qm="' + m[0] + '" data-qs="' + side + '" aria-pressed="' + on + '">' +
+          esc(LS.pickText(m[0], side, o, g.away, g.home) + " " + LS.fmtPrice(o.price)) + "</button>";
+      }).join("");
+      return btns ? '<div class="gp-row"><span class="mini">' + m[1] + "</span>" + btns + "</div>" : "";
+    }).join("");
+    box.innerHTML = rows ? '<span class="mini">Lines ' + (book ? "at " + esc(book) + " " : "") + "now. Tap one to fill in the pick and odds, then change them if you got a different number.</span>" + rows : "";
+    box.hidden = !rows;
+  }
+  function applyQuick(form, m, side) {
+    var el = form.elements, h = A.history(), g = h && h.games && h.games[el.eventId.value];
+    if (!g) return;
+    var o = quickLine(g, el.book.value === "__other" ? "" : el.book.value, m, side);
+    if (!o) return;
+    el.market.value = m; el.side.value = side;
+    el.pick.value = LS.pickText(m, side, o, g.away, g.home);
+    el.odds.value = plainOdds(o.price);
+    renderQuick(form);
+  }
+  function kickHint(form, text) {
+    var p = form.querySelector(".kick-hint");
+    if (!p) return;
+    p.textContent = text;
+    p.hidden = !text;
+  }
+  // Typing the matchup yourself: fill in the kickoff (and the week, if empty) from the game it names.
+  function onTeamsTyped(form) {
+    var el = form.elements;
+    if (el.eventId && el.eventId.value) return;
+    var x = matchTyped(el.teams.value);
+    if (!x) { kickHint(form, ""); return; }
+    var stamp = LS.localStamp(new Date(x.t));
+    if (el.startTime.value === stamp) return;
+    if (el.startTime.value && form.id !== "bet-form") { kickHint(form, "Kickoff for that game is " + gpFmt.format(new Date(x.t)) + "."); return; }
+    el.startTime.value = stamp;
+    if (!el.week.value) el.week.value = LS.cfbWeek(new Date(x.t));
+    if (el.eventId) el.eventId.value = x.id;
+    kickHint(form, "Kickoff filled in: " + gpFmt.format(new Date(x.t)));
+  }
+
   // The same fields for a new bet and for editing one.
   function fieldsHtml(prefix, b) {
     var known = A.books().some(function (x) { return x.name === b.book; });
-    return '<div class="form-grid">' +
+    return (prefix === "n" ? pickerHtml() : "") + '<div class="form-grid">' +
       '<label><span class="mini">Week</span><input class="input" name="week" inputmode="numeric" value="' + esc(L.normWeek(b.week)) + '"></label>' +
       '<label><span class="mini">Sportsbook</span><select class="input" name="book">' + bookOptions(b.book) + "</select>" +
       '<input class="input other-book" name="bookOther" placeholder="Sportsbook name" value="' + esc(known ? "" : (b.book || "")) + '"' + (known || !b.book ? " hidden" : "") + "></label>" +
@@ -355,7 +499,7 @@
       '<label><span class="mini">Odds</span><input class="input" name="odds" placeholder="-110" value="' + esc(b.odds ? fmtOdds(b.odds).replace("−", "-") : "") + '"></label>' +
       '<label class="wide"><span class="mini">Kickoff</span><input class="input" type="datetime-local" name="startTime" value="' + esc(b.startTime || "") + '"></label>' +
       '<label class="wide"><span class="mini">Placed</span><input class="input" type="datetime-local" name="placedAt" value="' + esc(b.placedAt || "") + '"></label>' +
-      "</div>";
+      '</div><p class="kick-hint" hidden></p>';
   }
 
   function editHtml(b) {
@@ -383,6 +527,12 @@
     if (f.amount == null) return { error: "The stake should be a dollar amount above zero." };
     if (f.odds == null) return { error: "Odds should look like -110 or +150." };
     if (f.placedAt && !isFinite(Date.parse(f.placedAt))) return { error: "The placed time doesn't look right." };
+    // A game picked from the list: its id (and the line tapped) let the grader, closing line and Live now find it exactly.
+    var opt = function (n) { return form.elements[n] ? String(form.elements[n].value || "").trim() : ""; };
+    if (opt("eventId")) {
+      f.eventId = opt("eventId");
+      if (opt("market") && opt("side")) { f.market = opt("market"); f.side = opt("side"); }
+    }
     return { fields: f };
   }
 
@@ -522,6 +672,49 @@
   }
   $("ledger-list").addEventListener("change", onBookSelect);
   $("bet-form-fields").addEventListener("change", onBookSelect);
+
+  // Finding the game, on the new-bet form; filling the kickoff from a typed matchup, on every form.
+  function formOf(t) { return t && t.closest && t.closest("form"); }
+  document.addEventListener("input", function (e) {
+    if (e.target.name === "gameSearch") renderGameList(formOf(e.target));
+  });
+  document.addEventListener("change", function (e) {
+    var f = formOf(e.target);
+    if (!f || !(f.id === "bet-form" || f.classList.contains("bet-edit"))) return;
+    if (e.target.name === "teams") onTeamsTyped(f);
+    if (e.target.name === "book" && f.elements.eventId && f.elements.eventId.value) {
+      if (f.elements.market.value) applyQuick(f, f.elements.market.value, f.elements.side.value); else renderQuick(f);
+    }
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.target.name !== "gameSearch") return;
+    var f = formOf(e.target), list = f.querySelector(".gp-list"), hits = list._hits || [];
+    if (e.key === "Escape") { list.hidden = true; return; }
+    if (!hits.length || list.hidden) return;
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      list._at = (list._at + (e.key === "ArrowDown" ? 1 : hits.length - 1)) % hits.length;
+      Array.prototype.forEach.call(list.children, function (li, i) { li.setAttribute("aria-selected", String(i === list._at)); });
+    } else if (e.key === "Enter") {
+      e.preventDefault();
+      chooseGame(f, hits[Math.max(0, list._at)]);
+    }
+  });
+  $("bet-form-fields").addEventListener("mousedown", function (e) {
+    if (e.target.closest(".gp-list li")) e.preventDefault(); // keep the typing box from losing focus first
+  });
+  $("bet-form-fields").addEventListener("click", function (e) {
+    var f = $("bet-form");
+    var li = e.target.closest(".gp-list li[data-i]");
+    if (li) { chooseGame(f, f.querySelector(".gp-list")._hits[Number(li.dataset.i)]); return; }
+    if (e.target.closest('[data-gp="clear"]')) { clearGame(f); return; }
+    var q = e.target.closest("[data-qm]");
+    if (q) applyQuick(f, q.dataset.qm, q.dataset.qs);
+  });
+  $("bet-form-fields").addEventListener("focusout", function (e) {
+    if (e.target.name !== "gameSearch") return;
+    setTimeout(function () { var l = $("bet-form").querySelector(".gp-list"); if (l) l.hidden = true; }, 150);
+  });
 
   $("ledger-list").addEventListener("toggle", function (e) {
     var d = e.target;
