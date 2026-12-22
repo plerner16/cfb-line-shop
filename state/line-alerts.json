@@ -55,7 +55,7 @@
 "1959255d1e50cb582a1aaece9ae0fa0e:spread:draftkings":14,
 "2b9c57781640f89a366cb84deb8ca152:spread:draftkings":4,
 "2b9c57781640f89a366cb84deb8ca152:spread:fanduel":4.5,
-"ebb4c46adec63fa370e60207b51e0400:total:draftkings":53.5,
+"ebb4c46adec63fa370e60207b51e0400:total:draftkings":51.5,
 "2b9c57781640f89a366cb84deb8ca152:total:draftkings":55.5,
 "caa5491e80a29e45e2c769070ec1c5eb:total:fanduel":61.5,
 "caa5491e80a29e45e2c769070ec1c5eb:total:draftkings":61.5,
@@ -64,7 +64,7 @@
 "bb3628c3e954ea7dfbb3b4469b7a1259:total:draftkings":69.5,
 "33c9688a56ae6199caaa2686d405f3c6:total:fanduel":44.5,
 "33c9688a56ae6199caaa2686d405f3c6:total:draftkings":44.5,
-"ebb4c46adec63fa370e60207b51e0400:total:fanduel":52.5,
+"ebb4c46adec63fa370e60207b51e0400:total:fanduel":51.5,
 "500a7e732e1d2743b1e412c987f7a7be:total:draftkings":55.5,
 "ebb4c46adec63fa370e60207b51e0400:spread:fanduel":10.5,
 "ebb4c46adec63fa370e60207b51e0400:spread:draftkings":10.5,
@@ -82,4 +82,5 @@
 "be5b68d6fff3371df67b57000711f8ea:total:draftkings":58.5,
 "d677fdea16b36a6b8db435d9decff508:spread:fanduel":9.5,
 "366e07cb355b054b5747aa173e789f93:spread:draftkings":8.5,
-"68a4f15bd92b2fba6805710e62db9180:total:draftkings":45.5}}
+"68a4f15bd92b2fba6805710e62db9180:total:draftkings":45.5,
+"d677fdea16b36a6b8db435d9decff508:total:fanduel":48.5}}
