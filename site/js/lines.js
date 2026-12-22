@@ -245,8 +245,9 @@
   // College football week, Saturday-anchored: Week 1 of 2026 ends Sat Sep 5.
   var WEEK1_SAT = new Date(2026, 8, 5);
   function cfbWeek(date) {
+    // Weeks run Tuesday to Monday, the way the ledger counts them: a Sunday or Monday game belongs to the Saturday before it.
     var d = new Date(date.getFullYear(), date.getMonth(), date.getDate());
-    d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7));
+    d.setDate(d.getDate() + ((6 - d.getDay() + 7) % 7) - (d.getDay() <= 1 ? 7 : 0));
     var w = Math.round((d - WEEK1_SAT) / 864e5 / 7) + 1;
     return w >= 1 ? String(w) : "";
   }
