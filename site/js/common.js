@@ -145,7 +145,7 @@
   // What a GitHub refusal means for this device, in plain words.
   function tokenProblem(status, what) {
     if (status === 401) return "This device's GitHub token has expired or was deleted. Make a new one below and paste it here.";
-    if (what === "ledger") return "This device's GitHub token doesn't have access to your private ledger (it was made before the ledger moved). Make a new one below, picking both cfb-line-shop and cfb-bet-ledger, and paste it here; it replaces the old one.";
+    if (what === "ledger") return "This device's GitHub token doesn't have access to your private ledger. On GitHub, edit the token (Settings → Developer settings → Fine-grained tokens) so its repository access includes both cfb-line-shop and cfb-bet-ledger, with Contents and Actions set to Read and write, then reload this page. Or make a new one below and paste it here.";
     return "This device's GitHub token can't start refreshes. Make a new one below and paste it here; it replaces the old one.";
   }
 
