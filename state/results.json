@@ -352,5 +352,7 @@
 "401874412":{"start":"2026-12-23T19:00Z","away":"Louisiana Ragin' Cajuns","home":"Jacksonville State Gamecocks","awayScore":31,"homeScore":25,"neutral":true},
 "401874413":{"start":"2026-12-23T22:30Z","away":"UTSA Roadrunners","home":"Air Force Falcons","awayScore":7,"homeScore":31,"neutral":true},
 "401915245":{"start":"2026-12-24T00:30Z","away":"Stanford Cardinal","home":"Oregon State Beavers","awayScore":50,"homeScore":35,"neutral":true},
-"401874414":{"start":"2026-12-24T02:00Z","away":"Liberty Flames","home":"New Mexico Lobos","awayScore":20,"homeScore":34,"neutral":true}
+"401874414":{"start":"2026-12-24T02:00Z","away":"Liberty Flames","home":"New Mexico Lobos","awayScore":20,"homeScore":34,"neutral":true},
+"401874415":{"start":"2026-12-24T19:30Z","away":"Wyoming Cowboys","home":"Tulane Green Wave","awayScore":34,"homeScore":26,"neutral":true},
+"401874416":{"start":"2026-12-25T00:00Z","away":"San Diego State Aztecs","home":"UNLV Rebels","awayScore":25,"homeScore":47,"neutral":true}
 }}
