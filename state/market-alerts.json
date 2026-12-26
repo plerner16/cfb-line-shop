@@ -1,9 +1,7 @@
 {"startedAt":"2026-11-19T21:00:18.343Z",
 "sent":{"move:c19bc0f5ff3f1da6ee3a1f6bc9ea570d:spread":1.5,
-"move:59f9bd5bf7d7825ad41dc7ac9d7a331d:spread":-11.5,
 "move:2e4a59a16f781cbe48729602229c826b:total":45,
-"move:68a4f15bd92b2fba6805710e62db9180:total":43.5,
-"move:59f9bd5bf7d7825ad41dc7ac9d7a331d:total":47.5,
-"move:68a4f15bd92b2fba6805710e62db9180:spread":-6.5,
 "move:a4b7793adf371b39719d8a86e500e038:total":46,
-"move:4ccfae94cd012a831b8e7b9fbcbe8b02:spread":6.5}}
+"move:4ccfae94cd012a831b8e7b9fbcbe8b02:spread":6.5,
+"move:6c1917fc0261e4f15e82c480e4eccedc:total":60,
+"move:6fb5560b2b032d7240a494cbc5000df2:total":64.5}}
