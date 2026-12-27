@@ -354,5 +354,10 @@
 "401915245":{"start":"2026-12-24T00:30Z","away":"Stanford Cardinal","home":"Oregon State Beavers","awayScore":50,"homeScore":35,"neutral":true},
 "401874414":{"start":"2026-12-24T02:00Z","away":"Liberty Flames","home":"New Mexico Lobos","awayScore":20,"homeScore":34,"neutral":true},
 "401874415":{"start":"2026-12-24T19:30Z","away":"Wyoming Cowboys","home":"Tulane Green Wave","awayScore":34,"homeScore":26,"neutral":true},
-"401874416":{"start":"2026-12-25T00:00Z","away":"San Diego State Aztecs","home":"UNLV Rebels","awayScore":25,"homeScore":47,"neutral":true}
+"401874416":{"start":"2026-12-25T00:00Z","away":"San Diego State Aztecs","home":"UNLV Rebels","awayScore":25,"homeScore":47,"neutral":true},
+"401874417":{"start":"2026-12-26T17:00Z","away":"Virginia Cavaliers","home":"Northwestern Wildcats","awayScore":14,"homeScore":20,"neutral":true},
+"401874418":{"start":"2026-12-26T19:00Z","away":"James Madison Dukes","home":"Pittsburgh Panthers","awayScore":31,"homeScore":17,"neutral":true},
+"401874419":{"start":"2026-12-26T20:30Z","away":"Illinois Fighting Illini","home":"North Carolina Tar Heels","awayScore":35,"homeScore":14,"neutral":true},
+"401874420":{"start":"2026-12-26T22:30Z","away":"Marshall Thundering Herd","home":"Central Michigan Chippewas","awayScore":41,"homeScore":24,"neutral":true},
+"401874422":{"start":"2026-12-27T00:30Z","away":"Minnesota Golden Gophers","home":"UCF Knights","awayScore":3,"homeScore":24,"neutral":true}
 }}
