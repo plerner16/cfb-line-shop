@@ -1,11 +1,9 @@
 {"startedAt":"2026-11-19T21:00:18.343Z",
-"sent":{"move:2e4a59a16f781cbe48729602229c826b:total":45,
-"move:4ccfae94cd012a831b8e7b9fbcbe8b02:spread":7.5,
-"move:6fb5560b2b032d7240a494cbc5000df2:total":67.5,
+"sent":{"move:4ccfae94cd012a831b8e7b9fbcbe8b02:spread":7.5,
+"move:6fb5560b2b032d7240a494cbc5000df2:total":69,
 "move:5baeead62b33b3045724e68cfa228992:total":43.5,
 "move:6fb5560b2b032d7240a494cbc5000df2:spread":3.5,
 "move:500a7e732e1d2743b1e412c987f7a7be:spread":-10.5,
 "move:3a6f1aa778073678bf480e7ea6a4f2a5:spread":-1,
-"move:3a6f1aa778073678bf480e7ea6a4f2a5:total":63.5,
-"move:2e4a59a16f781cbe48729602229c826b:spread":2.5,
-"stale:3a6f1aa778073678bf480e7ea6a4f2a5:spread:fanduel:home":2}}
+"move:3a6f1aa778073678bf480e7ea6a4f2a5:total":60.5,
+"stale:3a6f1aa778073678bf480e7ea6a4f2a5:spread:draftkings:away":2}}
