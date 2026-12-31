@@ -177,6 +177,6 @@
 "2e4a59a16f781cbe48729602229c826b":{"start":"2026-12-30T20:00:00.000Z","roof":"open","temp":34,"wind":7,"gust":11,"precip":0,"sky":"partly","snow":false},
 "3a6f1aa778073678bf480e7ea6a4f2a5":{"start":"2026-12-31T00:30:00.000Z","roof":"open","temp":47,"wind":18,"gust":40,"precip":5,"sky":"cloudy","snow":false},
 "74d55d760fa01449a948b2394e5f9b75":{"start":"2026-12-31T17:00:00.000Z","roof":"open","temp":45,"wind":10,"gust":18,"precip":0,"sky":"cloudy","snow":false},
-"4ccfae94cd012a831b8e7b9fbcbe8b02":{"start":"2026-12-31T19:00:00.000Z","roof":"open","temp":59,"wind":12,"gust":28,"precip":86,"sky":"rain","snow":false},
-"6fb5560b2b032d7240a494cbc5000df2":{"start":"2026-12-31T20:45:00.000Z","roof":"open","temp":54,"wind":7,"gust":9,"precip":0,"sky":"cloudy","snow":false}
+"4ccfae94cd012a831b8e7b9fbcbe8b02":{"start":"2026-12-31T19:00:00.000Z","roof":"open","temp":60,"wind":18,"gust":36,"precip":87,"sky":"rain","snow":false},
+"6fb5560b2b032d7240a494cbc5000df2":{"start":"2026-12-31T20:45:00.000Z","roof":"open","temp":54,"wind":7,"gust":10,"precip":0,"sky":"cloudy","snow":false}
 }}
