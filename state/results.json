@@ -367,5 +367,9 @@
 "401874426":{"start":"2026-12-30T02:00Z","away":"Houston Cougars","home":"Oregon Ducks","awayScore":16,"homeScore":38,"neutral":true},
 "401874427":{"start":"2026-12-30T16:30Z","away":"Louisville Cardinals","home":"Auburn Tigers","awayScore":17,"homeScore":61,"neutral":true},
 "401874428":{"start":"2026-12-30T20:00Z","away":"Penn State Nittany Lions","home":"Kentucky Wildcats","awayScore":27,"homeScore":20,"neutral":true},
-"401874299":{"start":"2026-12-31T00:30Z","away":"Miami Hurricanes","home":"Utah Utes","awayScore":18,"homeScore":35,"neutral":true}
+"401874299":{"start":"2026-12-31T00:30Z","away":"Miami Hurricanes","home":"Utah Utes","awayScore":18,"homeScore":35,"neutral":true},
+"401874429":{"start":"2026-12-31T17:00Z","away":"Florida Gators","home":"Nebraska Cornhuskers","awayScore":18,"homeScore":22,"neutral":true},
+"401874396":{"start":"2026-12-31T19:00Z","away":"SMU Mustangs","home":"UCLA Bruins","awayScore":0,"homeScore":30,"neutral":true},
+"401874430":{"start":"2026-12-31T20:45Z","away":"USC Trojans","home":"Ole Miss Rebels","awayScore":24,"homeScore":35,"neutral":true},
+"401874431":{"start":"2027-01-01T00:30Z","away":"Baylor Bears","home":"Missouri Tigers","awayScore":28,"homeScore":31,"neutral":true}
 }}
