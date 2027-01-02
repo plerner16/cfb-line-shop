@@ -183,6 +183,7 @@
 "366e07cb355b054b5747aa173e789f93":{"start":"2027-01-01T17:00:00.000Z","roof":"open","temp":42,"wind":9,"gust":12,"precip":0,"sky":"cloudy","snow":false},
 "876cebe00ff18f156e21963b04d2db57":{"start":"2027-01-01T21:00:00.000Z","roof":"open","temp":54,"wind":6,"gust":8,"precip":0,"sky":"cloudy","snow":false},
 "497a309c88d6879588346836f8b74c4f":{"start":"2027-01-02T17:00:00.000Z","roof":"open","temp":37,"wind":11,"gust":18,"precip":0,"sky":"cloudy","snow":false},
-"500a7e732e1d2743b1e412c987f7a7be":{"start":"2027-01-02T21:00:00.000Z","roof":"open","temp":75,"wind":9,"gust":13,"precip":10,"sky":"cloudy","snow":false},
-"5baeead62b33b3045724e68cfa228992":{"start":"2027-01-02T21:00:00.000Z","roof":"open","temp":48,"wind":10,"gust":18,"precip":0,"sky":"clear","snow":false}
+"500a7e732e1d2743b1e412c987f7a7be":{"start":"2027-01-02T21:00:00.000Z","roof":"open","temp":74,"wind":9,"gust":15,"precip":13,"sky":"drizzle","snow":false},
+"5baeead62b33b3045724e68cfa228992":{"start":"2027-01-02T21:00:00.000Z","roof":"open","temp":49,"wind":11,"gust":17,"precip":0,"sky":"clear","snow":false},
+"6e7f804bac7b9e6f87abf27f6a6c065f":{"start":"2027-01-03T00:50:00.000Z","roof":"open","temp":66,"wind":7,"gust":15,"precip":0,"sky":"clear","snow":false}
 }}
