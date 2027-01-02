@@ -1,3 +1,8 @@
 {"startedAt":"2026-11-19T21:00:18.343Z",
 "sent":{"move:5baeead62b33b3045724e68cfa228992:total":49.5,
-"move:500a7e732e1d2743b1e412c987f7a7be:spread":-10.5}}
+"move:500a7e732e1d2743b1e412c987f7a7be:spread":-13.5,
+"move:497a309c88d6879588346836f8b74c4f:spread":0,
+"stale:497a309c88d6879588346836f8b74c4f:spread:draftkings:home":1.5,
+"move:6e7f804bac7b9e6f87abf27f6a6c065f:total":54.5,
+"stale:497a309c88d6879588346836f8b74c4f:spread:fanduel:away":1.5,
+"stale:a9323f3671761db3d8268f78f341cfd1:spread:fanduel:home":1.5}}
